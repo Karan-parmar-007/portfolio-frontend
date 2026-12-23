@@ -29,11 +29,11 @@ export function About({
               <p className="mt-6 text-lightest-slate">
                 Here are a few technologies I&apos;ve been working with recently:
               </p>
-              <ul className="mt-6 grid grid-cols-2 gap-2.5">
+              <ul className="mt-6 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
                 {skills.map((skill) => (
                   <li
                     key={skill.id}
-                    className="relative pl-5 font-mono text-sm text-slate transition-colors hover:text-green"
+                    className="relative min-w-0 pl-5 font-mono text-sm break-words text-slate transition-colors hover:text-green"
                   >
                     <span className="absolute left-0 text-green">▹</span>
                     {skill.name}

@@ -219,7 +219,7 @@ export function AdminEducationPage() {
             <Label>Field of study</Label>
             <Input {...form.register('field_of_study')} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <Label>Start year</Label>
               <Input type="number" {...form.register('start_year')} />
@@ -229,7 +229,7 @@ export function AdminEducationPage() {
               <Input type="number" {...form.register('end_year')} />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <Label>Score</Label>
               <Input type="number" step="0.01" {...form.register('score')} />

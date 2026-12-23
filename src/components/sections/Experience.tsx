@@ -68,12 +68,12 @@ export function Experience({
                   onClick={() => toggle(work.id)}
                   aria-expanded={open}
                   className={cn(
-                    'flex w-full items-center justify-between px-6 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green',
+                    'flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green sm:px-6 sm:py-5',
                     open ? 'bg-light-navy text-green' : 'text-light-slate hover:bg-light-navy/90 hover:text-green',
                   )}
                 >
-                  <div>
-                    <div className="text-base font-semibold text-lightest-slate md:text-lg">
+                  <div className="min-w-0">
+                    <div className="text-base font-semibold break-words text-lightest-slate md:text-lg">
                       {work.position}
                       <span className="text-green">&nbsp;@&nbsp;</span>
                       {work.company_url ? (
@@ -100,7 +100,7 @@ export function Experience({
                   </div>
                   <ChevronDown
                     className={cn(
-                      'h-5 w-5 text-green transition-transform duration-300',
+                      'h-5 w-5 shrink-0 text-green transition-transform duration-300',
                       open && 'rotate-180',
                     )}
                   />
@@ -109,7 +109,7 @@ export function Experience({
                   ref={(el) => {
                     contentRefs.current[work.id] = el
                   }}
-                  className="overflow-hidden px-6 text-slate transition-[max-height] duration-300"
+                  className="overflow-hidden px-4 text-slate transition-[max-height] duration-300 sm:px-6"
                   style={{ maxHeight: open ? heights[work.id] || '1000px' : '0px' }}
                 >
                   <ul className="list-none space-y-3 py-4 pl-2">
