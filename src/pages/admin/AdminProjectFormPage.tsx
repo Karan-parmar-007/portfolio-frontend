@@ -178,7 +178,7 @@ export function AdminProjectFormPage() {
             {errors.name ? <p className="text-xs text-red-400">{errors.name.message}</p> : null}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Status</Label>
               <Controller

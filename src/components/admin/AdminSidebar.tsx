@@ -3,20 +3,32 @@ import { useLogout } from '@/context/AuthContext'
 import { cn } from '@/lib/cn'
 import { ADMIN_NAV_ITEMS } from './adminNav'
 
-export function AdminSidebar() {
+export function AdminSidebar({
+  open = false,
+  onNavigate,
+}: {
+  open?: boolean
+  onNavigate?: () => void
+}) {
   const logout = useLogout()
 
   return (
-    <aside className="hidden w-56 shrink-0 border-r border-lightest-navy bg-light-navy md:flex md:flex-col">
+    <aside
+      className={cn(
+        'fixed inset-y-0 left-0 z-50 flex w-56 shrink-0 flex-col border-r border-lightest-navy bg-light-navy transition-transform md:static md:z-auto md:translate-x-0',
+        open ? 'translate-x-0' : '-translate-x-full',
+      )}
+    >
       <div className="border-b border-lightest-navy px-4 py-5">
         <p className="font-mono text-xs text-green">Portfolio CMS</p>
       </div>
-      <nav className="flex flex-1 flex-col gap-1 p-3">
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
         {ADMIN_NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={'end' in item ? Boolean(item.end) : false}
+            onClick={onNavigate}
             className={({ isActive }) =>
               cn(
                 'rounded px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green',

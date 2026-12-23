@@ -23,7 +23,7 @@ export function FeaturedProjectCard({
           tabIndex={-1}
           aria-hidden
           className={cn(
-            'relative block h-[400px] overflow-hidden',
+            'relative block h-56 overflow-hidden sm:h-72 md:h-[400px]',
             reverse ? 'md:order-1' : 'md:order-2',
           )}
         >
@@ -46,7 +46,7 @@ export function FeaturedProjectCard({
 
         <div
           className={cn(
-            'flex flex-col justify-center p-8 md:p-10',
+            'flex flex-col justify-center p-5 sm:p-8 md:p-10',
             reverse ? 'md:order-2' : 'md:order-1',
           )}
         >

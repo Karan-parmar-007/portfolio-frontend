@@ -186,7 +186,7 @@ export function AdminExperiencePage() {
             <Label>Position</Label>
             <Input {...form.register('position')} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <Label>Location</Label>
               <Input {...form.register('location')} />
@@ -196,7 +196,7 @@ export function AdminExperiencePage() {
               <Input {...form.register('employment_type')} />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <Label>Start date</Label>
               <Input type="date" {...form.register('start_date')} />
